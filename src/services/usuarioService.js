@@ -1,37 +1,36 @@
 import axios from "axios";
 
-const API = `${import.meta.env.VITE_API_URL}/api/usuarios`;
-const API_ADMIN = `${import.meta.env.VITE_API_URL}/api/admin`;
+const API = import.meta.env.VITE_API_URL;
 
 const usuarioService = {
 
-    listar: () => axios.get(API),
+    listar: () => axios.get(`${API}/api/usuarios`),
 
     obtener: (id) =>
-        axios.get(`${API}/${id}`),
+        axios.get(`${API}/api/usuarios/${id}`),
 
     registrar: (usuario) =>
-        axios.post(`${API}/registro`, usuario),
+        axios.post(`${API}/api/usuarios/registro`, usuario),
 
     actualizar: (usuario) =>
-        axios.put(API, usuario),
+        axios.put(`${API}/api/usuarios`, usuario),
 
     eliminar: (id) =>
-        axios.delete(`${API}/${id}`),
+        axios.delete(`${API}/api/usuarios/${id}`),
 
     // R5: Incidencias
     obtenerIncidencias: (clvUsuario) =>
-        axios.get(`${API_ADMIN}/usuarios/${clvUsuario}/incidencias`),
+        axios.get(`${API}/api/admin/usuarios/${clvUsuario}/incidencias`),
 
     obtenerConteoIncidencias: (clvUsuario) =>
-        axios.get(`${API_ADMIN}/usuarios/${clvUsuario}/incidencias/conteo`),
+        axios.get(`${API}/api/admin/usuarios/${clvUsuario}/incidencias/conteo`),
 
     // R5: Bloqueos
     obtenerBloqueoVigente: (clvUsuario) =>
-        axios.get(`${API_ADMIN}/usuarios/${clvUsuario}/bloqueos/vigente`),
+        axios.get(`${API}/api/admin/usuarios/${clvUsuario}/bloqueos/vigente`),
 
     obtenerHistorialBloqueos: (clvUsuario) =>
-        axios.get(`${API_ADMIN}/usuarios/${clvUsuario}/bloqueos/historial`),
+        axios.get(`${API}/api/admin/usuarios/${clvUsuario}/bloqueos/historial`),
 
     obtenerDatosR5: async (clvUsuario) => {
         const [incidencias, bloqueo] = await Promise.all([
@@ -49,10 +48,10 @@ const usuarioService = {
     },
 
     bloquearUsuario: (clvUsuario, clvAdmin, motivo) =>
-        axios.post(`${API_ADMIN}/usuarios/${clvUsuario}/bloquear`, { clvAdmin, motivo }),
+        axios.post(`${API}/api/admin/usuarios/${clvUsuario}/bloquear`, { clvAdmin, motivo }),
 
     desbloquearUsuario: (clvUsuario) =>
-        axios.delete(`${API_ADMIN}/usuarios/${clvUsuario}/desbloquear`)
+        axios.delete(`${API}/api/admin/usuarios/${clvUsuario}/desbloquear`)
 
 };
 
