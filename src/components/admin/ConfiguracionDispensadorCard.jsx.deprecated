@@ -1,0 +1,110 @@
+import { useState } from "react";
+import { Settings, Minus, Plus, Droplets } from "lucide-react";
+
+// Prototipo visual V2: los valores solo viven en este estado local, no se guardan.
+const DISPENSACIONES_REALIZADAS = 87;
+
+function ConfiguracionDispensadorCard() {
+
+    const [limite, setLimite] = useState(300);
+    const [nivelMinimo, setNivelMinimo] = useState(10);
+
+    const restantes = Math.max(limite - DISPENSACIONES_REALIZADAS, 0);
+
+    return (
+        <div className="mt-6 bg-white rounded-3xl shadow-md p-5">
+
+            <h2 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <Settings size={20} className="text-gray-700" />
+                <span>Configuración del dispensador</span>
+            </h2>
+
+            <div className="space-y-4">
+
+                <div>
+
+                    <label className="font-semibold">Dispensaciones para mantenimiento</label>
+
+                    <div className="flex items-center gap-3 mt-2">
+
+                        <button
+                            type="button"
+                            onClick={() => setLimite((v) => Math.max(v - 10, 1))}
+                            className="p-3 rounded-xl bg-gray-200 hover:bg-gray-300"
+                        >
+                            <Minus size={18} />
+                        </button>
+
+                        <div className="flex-1 text-center">
+
+                            <p className="text-2xl font-bold text-gray-800">{limite}</p>
+
+                            <span className="text-sm text-gray-500">dispensaciones</span>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => setLimite((v) => v + 10)}
+                            className="p-3 rounded-xl bg-green-600 text-white hover:bg-green-700"
+                        >
+                            <Plus size={18} />
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div className="flex justify-between">
+
+                    <span className="text-sm text-gray-500">Dispensaciones realizadas</span>
+
+                    <span className="text-sm font-medium text-gray-800">{DISPENSACIONES_REALIZADAS} dispensaciones</span>
+
+                </div>
+
+                <div className="flex justify-between">
+
+                    <span className="text-sm text-gray-500">Dispensaciones restantes</span>
+
+                    <span className="text-sm font-medium text-gray-800">{restantes} dispensaciones</span>
+
+                </div>
+
+                <div className="border-t pt-4">
+
+                    <label className="font-semibold flex items-center gap-2">
+                        <Droplets size={18} className="text-blue-600" />
+                        <span>Nivel mínimo de agua</span>
+                    </label>
+
+                    <div className="flex items-center gap-3 mt-3">
+
+                        <input
+                            type="range"
+                            min={1}
+                            max={50}
+                            value={nivelMinimo}
+                            onChange={(e) => setNivelMinimo(Number(e.target.value))}
+                            className="flex-1 accent-green-600"
+                        />
+
+                        <span className="text-2xl font-bold text-gray-800 w-16 text-right">{nivelMinimo}%</span>
+
+                    </div>
+
+                    <span className="text-sm text-gray-500 block mt-2">
+
+                        Cuando el nivel del tanque sea igual o menor a este porcentaje, el dispensador se considerará en nivel bajo.
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+    );
+}
+
+export default ConfiguracionDispensadorCard;

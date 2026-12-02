@@ -1,0 +1,55 @@
+import { Wrench, CheckCircle } from "lucide-react";
+
+function MantenimientoPreventivoCard() {
+    return (
+        <div className="mt-6 bg-white rounded-3xl shadow-md p-5">
+
+            <h2 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <Wrench size={20} className="text-gray-700" />
+                <span>Mantenimiento preventivo</span>
+            </h2>
+
+            <p className="text-2xl font-bold text-gray-800">
+
+                87 / 300
+
+                <span className="text-sm font-medium text-gray-500 ml-2">
+
+                    dispensaciones
+
+                </span>
+
+            </p>
+
+            <div className="mt-3 w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+
+                <div className="h-3 bg-green-500 rounded-full" style={{ width: "29%" }} />
+
+            </div>
+
+            <div className="flex justify-between mt-2">
+
+                <span className="text-sm text-gray-500">
+
+                    Avance
+
+                </span>
+
+                <span className="text-sm font-medium text-gray-800">
+
+                    29%
+
+                </span>
+
+            </div>
+
+            <p className="mt-4 font-medium text-gray-800 flex items-center gap-2">
+                <CheckCircle size={18} className="text-green-600" />
+                <span>213 dispensaciones restantes</span>
+            </p>
+
+        </div>
+    );
+}
+
+export default MantenimientoPreventivoCard;
