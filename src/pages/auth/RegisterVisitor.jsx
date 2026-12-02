@@ -96,12 +96,8 @@ function RegisterVisitor() {
             );
 
             if (response.data.success) {
-                navigate("/verificar-correo", {
-                    state: {
-                        correo: normalizarTexto(form.correo).toLowerCase(),
-                        codigoEnviado: true
-                    }
-                });
+                alert("¡Cuenta creada exitosamente! Ahora inicia sesión.");
+                navigate("/login");
             } else {
                 alert(response.data.mensaje || "No fue posible crear la cuenta.");
             }

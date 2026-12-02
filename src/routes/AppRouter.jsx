@@ -2,7 +2,6 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import Login from "../pages/auth/Login";
 import RegisterVisitor from "../pages/auth/RegisterVisitor";
-import VerifyEmail from "../pages/auth/VerifyEmail";
 import Register from "../pages/auth/Register";
 
 import UserDashboard from "../pages/user/Dashboard";
@@ -38,8 +37,6 @@ function AppRouter() {
                 <Route path="/register" element={<Register />} />
 
                 <Route path="/registro-visitante" element={<RegisterVisitor />} />
-
-                <Route path="/verificar-correo" element={<VerifyEmail />} />
 
                 <Route path="/dashboard" element={<UserDashboard />} />
 
