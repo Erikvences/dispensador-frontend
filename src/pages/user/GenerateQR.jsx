@@ -15,6 +15,7 @@ function GenerateQR() {
 
     const [sesion, setSesion] = useState(null);
     const [tiempo, setTiempo] = useState(0);
+    const [tiempoOriginal, setTiempoOriginal] = useState(0);
     const [cargando, setCargando] = useState(true);
 
 
@@ -53,7 +54,9 @@ function GenerateQR() {
                 }
 
                 const fechaExpiracion = new Date(response.data.fechaExpiracion);
-                setTiempo(Math.max(0, Math.floor((fechaExpiracion - new Date()) / 1000)));
+                const segundosRestantes = Math.max(0, Math.floor((fechaExpiracion - new Date()) / 1000));
+                setTiempo(segundosRestantes);
+                setTiempoOriginal(segundosRestantes);
             } catch (error) {
                 if (!activa) return;
                 alert("No existe una sesión activa." + error.message);
@@ -176,7 +179,7 @@ function GenerateQR() {
 
                                         style={{
 
-                                            width: `${(tiempo/120)*100}%`
+                                            width: `${tiempoOriginal > 0 ? (tiempo / tiempoOriginal) * 100 : 0}%`
 
                                         }}
 
