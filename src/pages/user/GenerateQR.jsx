@@ -17,6 +17,7 @@ function GenerateQR() {
     const [tiempo, setTiempo] = useState(0);
     const [tiempoOriginal, setTiempoOriginal] = useState(0);
     const [cargando, setCargando] = useState(true);
+    const tiempoOriginalRef = useRef(0);
 
 
 
@@ -56,7 +57,12 @@ function GenerateQR() {
                 const fechaExpiracion = new Date(response.data.fechaExpiracion);
                 const segundosRestantes = Math.max(0, Math.floor((fechaExpiracion - new Date()) / 1000));
                 setTiempo(segundosRestantes);
-                setTiempoOriginal(segundosRestantes);
+                
+                // Solo guardar el tiempo original la primera vez
+                if (tiempoOriginalRef.current === 0) {
+                    tiempoOriginalRef.current = segundosRestantes;
+                    setTiempoOriginal(segundosRestantes);
+                }
             } catch (error) {
                 if (!activa) return;
                 alert("No existe una sesión activa." + error.message);
